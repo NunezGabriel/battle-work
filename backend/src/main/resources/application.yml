@@ -1,0 +1,37 @@
+server:
+  # Render dice en PORT en qué puerto escuchar.
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: battlework
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:battlework}${DB_PARAMS:}
+    username: ${DB_USER:battlework}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      # Suelta las conexiones al minuto sin uso: Neon solo se duerme (y deja de gastar horas) sin conexiones abiertas.
+      minimum-idle: 0
+      idle-timeout: 60000
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway crea las tablas; Hibernate solo comprueba que coincidan.
+      ddl-auto: validate
+
+battlework:
+  jwt:
+    secret: ${JWT_SECRET}
+    duration: 7d
+
+management:
+  endpoint:
+    health:
+      probes:
+        # /actuator/health/liveness no consulta la base: Render lo llama a cada rato y la mantendría despierta.
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -1,0 +1,75 @@
+<h2>Línea de tiempo</h2>
+@if (!discardedOn()) {
+  <p class="muted">Toca una fase para mover la postulación.</p>
+}
+
+<ol>
+  @for (step of steps(); track step.key) {
+    <li
+      [attr.data-stage]="step.key"
+      [class.reached]="step.reached"
+      [class.current]="step.current"
+      [class.cracked]="step.current && discardedOn() !== null"
+      [class.selected]="selected() === step.key"
+    >
+      <button
+        type="button"
+        [attr.aria-current]="step.current ? 'step' : null"
+        [disabled]="discardedOn() !== null"
+        (click)="select(step.key)"
+      >
+        <bw-emblem
+          [icon]="step.key"
+          [cracked]="step.current && discardedOn() !== null"
+          [size]="68"
+        />
+        <span class="text">
+          <span class="label">{{ step.label }}</span>
+          <span class="date">{{ step.detail }}</span>
+        </span>
+      </button>
+    </li>
+  }
+</ol>
+
+@if (discardedOn(); as date) {
+  <div class="closed">
+    <div class="ask">
+      <strong>Descartada el {{ formatDay(date) }}</strong>
+      <span class="muted">Llegó hasta “{{ stateLabel(status()) }}”.</span>
+    </div>
+    <button type="button" class="btn" (click)="resumed.emit()">Retomar postulación</button>
+  </div>
+} @else if (question(); as question) {
+  <form (submit)="confirm($event)">
+    <div class="ask">
+      <strong>{{ question.title }}</strong>
+      @if (question.warning) {
+        <span class="muted">{{ question.warning }}</span>
+      }
+    </div>
+    <label>
+      <span class="visually-hidden">Fecha</span>
+      <input
+        #day
+        class="input"
+        type="date"
+        required
+        [min]="earliest()"
+        [max]="today"
+        [value]="date()"
+        (input)="date.set(day.value)"
+      />
+    </label>
+    <button class="btn btn-primary">{{ question.action }}</button>
+    <button type="button" class="btn" (click)="selected.set(null)">Cancelar</button>
+  </form>
+} @else {
+  <p class="discard">
+    ¿No siguió el proceso?
+    <button type="button" class="link-btn" (click)="askToDiscard()">
+      <bw-emblem [icon]="DISCARDED" [size]="24" />
+      Descartar postulación
+    </button>
+  </p>
+}

@@ -1,0 +1,76 @@
+/*
+ * Cada fase es un material, de menos a mas valioso. Quien lleve data-stage recibe sus cuatro tonos:
+ * --s-dark (contorno e icono), --s-mid (marco), --s-base (placa) y --s-light (brillos).
+ */
+
+/* Cuero */
+[data-stage='EN_LA_MIRA'] {
+  --s-dark: #452711;
+  --s-mid: #83532a;
+  --s-base: #b27d47;
+  --s-light: #dcb285;
+}
+
+/* Acero */
+[data-stage='ENVIADA'] {
+  --s-dark: #26343f;
+  --s-mid: #5b7182;
+  --s-base: #93a9b9;
+  --s-light: #cbd8e1;
+}
+
+/* Zafiro */
+[data-stage='RESPONDIDA'] {
+  --s-dark: #0d2d5e;
+  --s-mid: #2562b0;
+  --s-base: #5299e6;
+  --s-light: #add2f9;
+}
+
+/* Amatista */
+[data-stage='PRIMERA_ENTREVISTA'] {
+  --s-dark: #351a5e;
+  --s-mid: #6b3db0;
+  --s-base: #9f72e0;
+  --s-light: #d5bcf7;
+}
+
+/* Rubi */
+[data-stage='ENTREVISTA_TECNICA'] {
+  --s-dark: #5f101c;
+  --s-mid: #b12b3d;
+  --s-base: #e55a66;
+  --s-light: #fab4b7;
+}
+
+/* Oro */
+[data-stage='ACEPTADO'] {
+  --s-dark: #5e3a00;
+  --s-mid: #c48400;
+  --s-base: #f7be2e;
+  --s-light: #ffe89c;
+}
+
+/* Esmeralda, el verde de la marca */
+[data-stage='CONTRATADO'],
+[data-stage='BRAND'] {
+  --s-dark: #06331a;
+  --s-mid: #1b7a3d;
+  --s-base: #3cb86a;
+  --s-light: #aeeec6;
+}
+
+/* Piedra partida */
+[data-stage='DESCARTADA'] {
+  --s-dark: #453f3b;
+  --s-mid: #8a817b;
+  --s-base: #b8b0aa;
+  --s-light: #dfdad6;
+}
+
+[data-stage='NEUTRAL'] {
+  --s-dark: #46554d;
+  --s-mid: #a4b2aa;
+  --s-base: #d5ddd8;
+  --s-light: #f1f5f2;
+}

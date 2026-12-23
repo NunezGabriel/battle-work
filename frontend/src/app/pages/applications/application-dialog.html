@@ -1,0 +1,82 @@
+<dialog #dialog aria-labelledby="application-title" (cancel)="closed.emit()">
+  <h2 id="application-title">{{ application() ? 'Editar datos' : 'Agregar postulación' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      Empresa
+      <input class="input" formControlName="company" maxlength="120" autocomplete="off" />
+      @if (submitted() && form.controls.company.invalid) {
+        <span class="problem">Escribe el nombre de la empresa.</span>
+      }
+    </label>
+
+    <label class="field">
+      Cargo
+      <input class="input" formControlName="position" maxlength="160" autocomplete="off" />
+      @if (submitted() && form.controls.position.invalid) {
+        <span class="problem">Escribe el cargo al que postulas.</span>
+      }
+    </label>
+
+    @if (!application()) {
+      <div class="pair">
+        <label class="field">
+          Fase
+          <select class="input" formControlName="status">
+            @for (stage of stages; track stage.key) {
+              <option [value]="stage.key">{{ stage.label }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          Desde cuándo
+          <input class="input" type="date" formControlName="reachedOn" [max]="today" />
+          @if (submitted() && form.controls.reachedOn.invalid) {
+            <span class="problem">Indica la fecha.</span>
+          }
+        </label>
+      </div>
+    }
+
+    <label class="field">
+      <span>Enlace de la oferta <span class="hint">(opcional)</span></span>
+      <input
+        class="input"
+        type="url"
+        formControlName="jobUrl"
+        maxlength="600"
+        placeholder="https://"
+      />
+      @if (submitted() && form.controls.jobUrl.invalid) {
+        <span class="problem">El enlace debe empezar con http:// o https://.</span>
+      }
+    </label>
+
+    <div class="pair">
+      <label class="field">
+        <span>Ubicación <span class="hint">(opcional)</span></span>
+        <input
+          class="input"
+          formControlName="location"
+          maxlength="120"
+          placeholder="Remoto, Lima…"
+        />
+      </label>
+      <label class="field">
+        <span>Sueldo <span class="hint">(opcional)</span></span>
+        <input class="input" formControlName="salary" maxlength="80" />
+      </label>
+    </div>
+
+    @if (problem()) {
+      <p class="alert" role="alert">{{ problem() }}</p>
+    }
+
+    <div class="actions">
+      <button type="button" class="btn" (click)="closed.emit()">Cancelar</button>
+      <button class="btn btn-primary" [disabled]="busy()">
+        {{ application() ? 'Guardar cambios' : 'Agregar postulación' }}
+      </button>
+    </div>
+  </form>
+</dialog>

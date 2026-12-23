@@ -1,0 +1,75 @@
+<main>
+  <section class="path" aria-hidden="true">
+    @for (stage of stages; track stage.key; let i = $index) {
+      <div class="step" [style.--i]="i">
+        <bw-emblem [icon]="stage.key" [size]="58 + i * 7" />
+        <span>{{ stage.label }}</span>
+      </div>
+    }
+  </section>
+
+  <section class="access">
+    <div class="brand">
+      <bw-emblem icon="LOGO" palette="BRAND" [size]="64" />
+      <span>Battle Work</span>
+    </div>
+
+    <h1>{{ registering() ? 'Crea tu cuenta' : 'Entra a tu cuenta' }}</h1>
+    <p class="muted">Registra a qué trabajos postulas y mira en qué fase va cada uno.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (registering()) {
+        <label class="field">
+          Nombre
+          <input class="input" formControlName="name" autocomplete="name" />
+          @if (submitted() && !form.controls.name.value.trim()) {
+            <span class="problem">Escribe tu nombre.</span>
+          }
+        </label>
+      }
+
+      <label class="field">
+        Correo
+        <input class="input" type="email" formControlName="email" autocomplete="email" />
+        @if (submitted() && form.controls.email.invalid) {
+          <span class="problem">Escribe un correo válido.</span>
+        }
+      </label>
+
+      <label class="field">
+        Contraseña
+        <input
+          class="input"
+          type="password"
+          formControlName="password"
+          [autocomplete]="registering() ? 'new-password' : 'current-password'"
+        />
+        @if (submitted() && !form.controls.password.value) {
+          <span class="problem">Escribe tu contraseña.</span>
+        } @else if (registering()) {
+          <span
+            [class]="submitted() && form.controls.password.value.length < 8 ? 'problem' : 'hint'"
+          >
+            Mínimo 8 caracteres.
+          </span>
+        }
+      </label>
+
+      @if (problem()) {
+        <p class="alert" role="alert">{{ problem() }}</p>
+      }
+
+      <button class="btn btn-primary" [disabled]="busy()">
+        {{ registering() ? 'Crear cuenta' : 'Entrar' }}
+      </button>
+    </form>
+
+    <p class="switch">
+      @if (registering()) {
+        ¿Ya tienes cuenta? <a routerLink="/login">Entra</a>
+      } @else {
+        ¿Primera vez aquí? <a routerLink="/registro">Crea tu cuenta</a>
+      }
+    </p>
+  </section>
+</main>

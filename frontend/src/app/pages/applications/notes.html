@@ -1,0 +1,61 @@
+<h2>Anotaciones</h2>
+
+<form (submit)="add($event)">
+  <textarea
+    #box
+    class="input"
+    rows="3"
+    maxlength="4000"
+    aria-label="Nueva anotación"
+    placeholder="Con quién hablaste, qué te preguntaron, qué tienes que repasar…"
+    [value]="draft()"
+    (input)="draft.set(box.value)"
+  ></textarea>
+  <button class="btn btn-primary" [disabled]="busy() || !draft().trim()">Guardar anotación</button>
+</form>
+
+@if (problem()) {
+  <p class="alert" role="alert">{{ problem() }}</p>
+}
+
+<ul>
+  @for (note of notes(); track note.id) {
+    <li>
+      @if (editing()?.id === note.id) {
+        <form (submit)="save($event, note, text.value)">
+          <textarea
+            #text
+            class="input"
+            rows="4"
+            maxlength="4000"
+            aria-label="Editar anotación"
+            [value]="note.content"
+          ></textarea>
+          <div class="row">
+            <button class="btn btn-primary" [disabled]="busy()">Guardar cambios</button>
+            <button type="button" class="btn" (click)="editing.set(null)">Cancelar</button>
+          </div>
+        </form>
+      } @else {
+        <p class="content">{{ note.content }}</p>
+        <div class="row">
+          <time [attr.datetime]="note.createdAt">{{ formatMoment(note.createdAt) }}</time>
+          <button type="button" class="link-btn" (click)="editing.set(note)">Editar</button>
+          <button type="button" class="link-btn delete" (click)="deleting.set(note)">
+            Eliminar
+          </button>
+        </div>
+      }
+    </li>
+  }
+</ul>
+
+@if (deleting(); as note) {
+  <bw-confirm-dialog
+    heading="¿Eliminar esta anotación?"
+    message="No se puede deshacer."
+    action="Eliminar anotación"
+    (confirmed)="remove(note)"
+    (cancelled)="deleting.set(null)"
+  />
+}

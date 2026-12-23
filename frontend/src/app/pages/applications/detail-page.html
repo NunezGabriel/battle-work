@@ -1,0 +1,81 @@
+<a class="back" routerLink="/postulaciones">← Mis postulaciones</a>
+
+@if (loadProblem()) {
+  <p class="alert" role="alert">{{ loadProblem() }}</p>
+}
+
+@if (application(); as app) {
+  <header>
+    <div class="title">
+      <h1>{{ app.company }}</h1>
+      <p class="position">{{ app.position }}</p>
+      <bw-stage-tag [state]="stateOf(app)" />
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" (click)="editing.set(true)">Editar datos</button>
+      <button type="button" class="link-btn" (click)="deleting.set(true)">Eliminar</button>
+    </div>
+  </header>
+
+  @if (app.location || app.salary || app.jobUrl) {
+    <dl>
+      @if (app.location) {
+        <div>
+          <dt>Ubicación</dt>
+          <dd>{{ app.location }}</dd>
+        </div>
+      }
+      @if (app.salary) {
+        <div>
+          <dt>Sueldo</dt>
+          <dd>{{ app.salary }}</dd>
+        </div>
+      }
+      @if (app.jobUrl) {
+        <div>
+          <dt>Oferta</dt>
+          <dd>
+            <a [href]="app.jobUrl" target="_blank" rel="noopener noreferrer">Ver la oferta</a>
+          </dd>
+        </div>
+      }
+    </dl>
+  }
+
+  @if (problem()) {
+    <p class="alert" role="alert">{{ problem() }}</p>
+  }
+
+  <bw-stage-timeline
+    class="panel"
+    [status]="app.status"
+    [dates]="app.stages"
+    [discardedOn]="app.discardedOn"
+    (moved)="changeStage($event)"
+    (discarded)="discard($event)"
+    (resumed)="resume()"
+  />
+
+  <bw-notes class="panel" [applicationId]="app.id" [initial]="app.notes" />
+
+  @if (editing()) {
+    <bw-application-dialog
+      [application]="app"
+      (saved)="updated($event)"
+      (closed)="editing.set(false)"
+    />
+  }
+  @if (deleting()) {
+    <bw-confirm-dialog
+      heading="¿Eliminar esta postulación?"
+      [message]="
+        'Se borrará ' +
+        app.company +
+        ' con su línea de tiempo y sus anotaciones. No se puede deshacer.'
+      "
+      action="Eliminar postulación"
+      (confirmed)="remove()"
+      (cancelled)="deleting.set(false)"
+    />
+  }
+}

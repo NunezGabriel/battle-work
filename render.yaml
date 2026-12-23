@@ -1,0 +1,56 @@
+# Le dice a Render qué crear: New > Blueprint y elegir este repositorio.
+# La base de datos no está aquí porque vive en Neon.
+projects:
+  - name: Battle Work
+    environments:
+      - name: Production
+        services:
+          - type: web
+            name: battle-work-api
+            runtime: docker
+            plan: free
+            region: virginia # la misma zona que la base en Neon (AWS us-east-1)
+            rootDir: backend
+            healthCheckPath: /actuator/health/liveness
+            envVars:
+              # Render pide estos dos al crear el Blueprint.
+              - key: DB_HOST
+                sync: false
+              - key: DB_PASSWORD
+                sync: false
+              - key: DB_NAME
+                value: neondb
+              - key: DB_USER
+                value: neondb_owner
+              - key: DB_PARAMS
+                value: "?sslmode=require&channelBinding=require"
+              - key: JWT_SECRET
+                generateValue: true
+
+          - type: web
+            name: battle-work
+            runtime: static
+            rootDir: frontend
+            buildCommand: npm ci --include=dev && npm run build
+            staticPublishPath: dist/battle-work/browser
+            envVars:
+              - key: NODE_VERSION
+                value: "24"
+            routes:
+              # Tiene que ser la dirección que Render le dio a battle-work-api.
+              - type: rewrite
+                source: /api/*
+                destination: https://battle-work-api.onrender.com/api/*
+              - type: rewrite
+                source: /*
+                destination: /index.html
+            headers:
+              - path: /*
+                name: X-Content-Type-Options
+                value: nosniff
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin

@@ -1,0 +1,80 @@
+<h1>Mi perfil</h1>
+
+@if (email(); as email) {
+  <form class="panel" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="pair">
+      <label class="field">
+        Nombre
+        <input class="input" formControlName="name" maxlength="80" autocomplete="name" />
+        @if (submitted() && form.controls.name.invalid) {
+          <span class="problem">Escribe tu nombre.</span>
+        }
+      </label>
+      <div class="field">
+        Correo
+        <span class="fixed">{{ email }}</span>
+      </div>
+    </div>
+
+    <div class="pair">
+      <label class="field">
+        Cargo que buscas
+        <input
+          class="input"
+          formControlName="targetRole"
+          maxlength="120"
+          placeholder="Desarrollador backend"
+        />
+      </label>
+      <label class="field">
+        Ubicación
+        <input class="input" formControlName="location" maxlength="120" placeholder="Lima, Perú" />
+      </label>
+    </div>
+
+    <div class="pair">
+      <label class="field">
+        LinkedIn
+        <input
+          class="input"
+          type="url"
+          formControlName="linkedinUrl"
+          maxlength="300"
+          placeholder="https://"
+        />
+        @if (submitted() && form.controls.linkedinUrl.invalid) {
+          <span class="problem">El enlace debe empezar con http:// o https://.</span>
+        }
+      </label>
+      <label class="field">
+        Portafolio o GitHub
+        <input
+          class="input"
+          type="url"
+          formControlName="portfolioUrl"
+          maxlength="300"
+          placeholder="https://"
+        />
+        @if (submitted() && form.controls.portfolioUrl.invalid) {
+          <span class="problem">El enlace debe empezar con http:// o https://.</span>
+        }
+      </label>
+    </div>
+
+    <label class="field">
+      Sobre ti
+      <textarea class="input" formControlName="about" rows="5" maxlength="1000"></textarea>
+    </label>
+
+    @if (problem()) {
+      <p class="alert" role="alert">{{ problem() }}</p>
+    }
+
+    <div class="actions">
+      <button class="btn btn-primary" [disabled]="busy()">Guardar perfil</button>
+      <span role="status">{{ saved() ? 'Perfil guardado' : '' }}</span>
+    </div>
+  </form>
+} @else if (problem()) {
+  <p class="alert" role="alert">{{ problem() }}</p>
+}

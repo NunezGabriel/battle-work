@@ -1,0 +1,81 @@
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(400px, 1fr);
+  min-height: 100dvh;
+}
+
+/* Las siete fases suben como una escalera hasta "Contratado". */
+.path {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 8vh 2rem;
+  background: var(--mist);
+  overflow: hidden;
+}
+
+.step {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0.6rem;
+  width: 13%;
+  max-width: 108px;
+  margin-bottom: calc(var(--i) * 9.5vh);
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.step bw-emblem {
+  filter: drop-shadow(0 8px 10px rgb(20 32 26 / 0.18));
+}
+
+.access {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(420px, 100% - 3rem);
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  color: var(--doom);
+  font: 400 1.9rem/1 var(--display);
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+}
+
+form {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.75rem 0 1.5rem;
+}
+
+form .btn {
+  margin-top: 0.35rem;
+}
+
+.switch a {
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .path {
+    display: none;
+  }
+}

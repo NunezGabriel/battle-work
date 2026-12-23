@@ -1,0 +1,24 @@
+<aside>
+  <a class="brand" routerLink="/postulaciones">
+    <bw-emblem icon="LOGO" palette="BRAND" [size]="46" />
+    <span>Battle Work</span>
+  </a>
+
+  <nav aria-label="Principal">
+    @for (link of links; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <bw-emblem [icon]="link.icon" palette="NEUTRAL" [size]="34" />
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+
+  <div class="account">
+    <span class="name">{{ auth.user()?.name }}</span>
+    <button type="button" class="link-btn" (click)="auth.logout()">Cerrar sesión</button>
+  </div>
+</aside>
+
+<main>
+  <router-outlet />
+</main>

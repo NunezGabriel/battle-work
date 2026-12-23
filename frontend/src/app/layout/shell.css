@@ -1,0 +1,148 @@
+:host {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+aside {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 1.5rem 1rem;
+  background: var(--paper);
+  box-shadow:
+    1px 0 0 var(--line),
+    8px 0 30px rgb(20 32 26 / 0.04);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  padding: 0 0.5rem;
+  color: var(--doom);
+  font: 400 1.5rem/1 var(--display);
+  text-decoration: none;
+}
+
+nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 14px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--doom);
+}
+
+nav a.active {
+  background: var(--doom-wash);
+}
+
+/* El emblema del menú pasa de gris a verde al apuntarlo o al estar en esa sección. */
+nav a:is(:hover, .active) bw-emblem {
+  --s-dark: #06331a;
+  --s-mid: #1b7a3d;
+  --s-base: #3cb86a;
+  --s-light: #aeeec6;
+}
+
+.account {
+  display: grid;
+  justify-items: start;
+  margin-top: auto;
+  padding: 1rem 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.account .name {
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account .link-btn {
+  margin-left: -0.35rem;
+}
+
+main {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 2.25rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+@media (max-width: 860px) {
+  :host {
+    display: block;
+  }
+
+  aside {
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+    padding: 0.6rem 1rem;
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  .brand {
+    margin: 0;
+    padding: 0;
+    font-size: 1.25rem;
+  }
+
+  .account {
+    display: block;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .account .name {
+    display: none;
+  }
+
+  nav {
+    position: fixed;
+    inset: auto 0 0;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+    background: var(--paper);
+    box-shadow:
+      0 -1px 0 var(--line),
+      0 -8px 24px rgb(20 32 26 / 0.07);
+  }
+
+  nav a {
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.35rem 0.25rem;
+    font-size: 0.78rem;
+  }
+
+  main {
+    padding-top: 1.5rem;
+    padding-bottom: 7rem;
+  }
+}

@@ -1,0 +1,106 @@
+<h1>Métricas</h1>
+
+@if (problem()) {
+  <p class="alert" role="alert">{{ problem() }}</p>
+}
+
+@if (metrics(); as m) {
+  @if (m.total === 0) {
+    <div class="empty">
+      <bw-emblem icon="METRICS" palette="BRAND" [size]="120" />
+      <h2>Aún no hay nada que medir</h2>
+      <p class="muted">Cuando agregues postulaciones, aquí verás cuánto avanzan en promedio.</p>
+      <a class="btn btn-primary" routerLink="/postulaciones">Ir a mis postulaciones</a>
+    </div>
+  } @else {
+    <section class="panel average">
+      <div>
+        <h2>Avance promedio</h2>
+        <p class="figure">{{ percent(m.averageProgress) }}</p>
+        <p class="muted">
+          0% es tenerlas todas en la mira y 100% es que te contraten en todas. Hoy el promedio está
+          más cerca de <strong>{{ stateLabel(m.closestStage!) }}</strong>.
+          @if (m.discarded) {
+            Las descartadas cuentan en la fase a la que llegaron.
+          }
+        </p>
+      </div>
+      <div class="track" aria-hidden="true">
+        <div class="rail"><div class="fill" [style.width.%]="m.averageProgress"></div></div>
+        @for (stage of stages; track stage.key; let i = $index) {
+          <span
+            class="stop"
+            [style.left.%]="(i / (stages.length - 1)) * 100"
+            [class.off]="(i / (stages.length - 1)) * 100 > m.averageProgress!"
+          >
+            <bw-emblem [icon]="stage.key" [size]="44" />
+          </span>
+        }
+      </div>
+    </section>
+
+    <dl>
+      <div class="panel">
+        <dt>Postulaciones</dt>
+        <dd>{{ m.total }}</dd>
+      </div>
+      <div class="panel">
+        <dt>Te respondieron</dt>
+        <dd>{{ percent(m.responseRate) }}</dd>
+        <p class="muted">de las enviadas</p>
+      </div>
+      <div class="panel">
+        <dt>Te entrevistaron</dt>
+        <dd>{{ percent(m.interviewRate) }}</dd>
+        <p class="muted">de las enviadas</p>
+      </div>
+      <div class="panel">
+        <dt>Te aceptaron</dt>
+        <dd>{{ m.offers }}</dd>
+      </div>
+      <div class="panel">
+        <dt>Descartadas</dt>
+        <dd>{{ m.discarded }}</dd>
+      </div>
+    </dl>
+
+    <div class="charts">
+      <section class="panel">
+        <h2>Hasta dónde llegaron</h2>
+        <p class="muted">Cuántas postulaciones alcanzaron cada fase.</p>
+        <bw-stage-bars [bars]="reachedBars()" />
+      </section>
+      <section class="panel">
+        <h2>Días en cada fase</h2>
+        <p class="muted">Promedio de espera antes de pasar a la siguiente.</p>
+        <bw-stage-bars [bars]="daysBars()" />
+      </section>
+    </div>
+
+    <details>
+      <summary>Ver los datos en una tabla</summary>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Fase</th>
+              <th scope="col">Llegaron</th>
+              <th scope="col">Están ahora</th>
+              <th scope="col">Días promedio</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (stage of m.stages; track stage.status) {
+              <tr>
+                <th scope="row">{{ stateLabel(stage.status) }}</th>
+                <td>{{ stage.reached }}</td>
+                <td>{{ stage.current }}</td>
+                <td>{{ stage.averageDays === null ? '—' : formatNumber(stage.averageDays) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+  }
+}

@@ -1,0 +1,203 @@
+ol {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  position: relative;
+}
+
+/* Tramo que une cada fase con la anterior */
+li:not(:first-child)::before {
+  position: absolute;
+  top: 38px;
+  right: 50%;
+  width: 100%;
+  height: 8px;
+  background: var(--line);
+  content: '';
+}
+
+li.reached:not(:first-child)::before {
+  background: var(--doom);
+}
+
+/* El tramo termina antes del emblema partido, para que no asome por la grieta */
+li.cracked:not(:first-child)::before {
+  right: calc(50% + 24px);
+  width: calc(100% - 24px);
+}
+
+li button:not(:disabled) {
+  cursor: pointer;
+}
+
+li button {
+  position: relative;
+  z-index: 1; /* por encima del tramo que sale de la fase siguiente */
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.6rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.25rem 0.15rem 0.5rem;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+}
+
+li bw-emblem {
+  transition:
+    scale 0.18s,
+    filter 0.18s;
+}
+
+/* Por alcanzar: el emblema se ve apagado, como pieza sin desbloquear */
+li:not(.reached) bw-emblem {
+  --s-dark: #8d9b93;
+  --s-mid: #c3cdc7;
+  --s-base: #e3e9e5;
+  --s-light: #f7f9f8;
+}
+
+li.current bw-emblem {
+  scale: 1.2;
+  filter: drop-shadow(0 6px 10px color-mix(in oklab, var(--s-mid) 60%, transparent));
+}
+
+li button:enabled:hover bw-emblem {
+  scale: 1.12;
+}
+
+li.current button:enabled:hover bw-emblem {
+  scale: 1.26;
+}
+
+.text {
+  display: grid;
+  justify-items: center;
+}
+
+.label {
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.reached .label {
+  color: var(--ink);
+}
+
+li button:enabled:hover .label,
+.selected .label {
+  color: var(--doom);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.date {
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
+form,
+.closed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem 1.15rem;
+  border-radius: 16px;
+  background: var(--doom-wash);
+}
+
+.closed {
+  background: #f3f0ee;
+}
+
+.discard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.discard .link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+}
+
+.discard .link-btn:hover {
+  color: var(--doom);
+}
+
+.ask {
+  display: grid;
+  flex: 1 1 220px;
+}
+
+form .input {
+  width: auto;
+}
+
+@media (max-width: 760px) {
+  ol {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.25rem;
+  }
+
+  li:not(:first-child)::before {
+    top: -50%;
+    right: auto;
+    left: 34px;
+    width: 8px;
+    height: 100%;
+  }
+
+  li.cracked:not(:first-child)::before {
+    right: auto;
+    width: 8px;
+    height: calc(100% - 24px);
+  }
+
+  li button {
+    grid-template-columns: 64px minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    align-content: center;
+    gap: 1rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  li bw-emblem {
+    scale: 0.85;
+  }
+
+  li.current bw-emblem,
+  li.current button:enabled:hover bw-emblem {
+    scale: 1;
+  }
+
+  .text {
+    justify-items: start;
+  }
+
+  .label {
+    font-size: 1rem;
+    text-align: left;
+  }
+}

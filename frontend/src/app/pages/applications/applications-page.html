@@ -1,0 +1,69 @@
+<header>
+  <h1>Mis postulaciones</h1>
+  @if (applications()?.length) {
+    <button type="button" class="btn btn-primary" (click)="creating.set(true)">
+      Agregar postulación
+    </button>
+  }
+</header>
+
+@if (problem()) {
+  <p class="alert" role="alert">{{ problem() }}</p>
+} @else if (applications(); as all) {
+  @if (all.length) {
+    <div class="filters">
+      <input
+        #box
+        class="input search"
+        type="search"
+        placeholder="Buscar empresa o cargo"
+        aria-label="Buscar empresa o cargo"
+        [value]="search()"
+        (input)="search.set(box.value)"
+      />
+      <div class="stages" role="group" aria-label="Filtrar por estado">
+        <button type="button" [attr.aria-pressed]="state() === null" (click)="state.set(null)">
+          Todas <span>{{ all.length }}</span>
+        </button>
+        @for (filter of filters(); track filter.key) {
+          <button
+            type="button"
+            [attr.aria-pressed]="state() === filter.key"
+            (click)="state.set(filter.key)"
+          >
+            <bw-emblem [icon]="filter.key" [size]="22" />
+            {{ filter.label }} <span>{{ filter.count }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (visible().length) {
+      <ul class="cards">
+        @for (application of visible(); track application.id) {
+          <li><bw-application-card [application]="application" /></li>
+        }
+      </ul>
+    } @else {
+      <div class="empty">
+        <p>Ninguna postulación coincide con esa búsqueda.</p>
+        <button type="button" class="btn" (click)="clearFilters()">Quitar filtros</button>
+      </div>
+    }
+  } @else {
+    <div class="empty">
+      <bw-emblem icon="EN_LA_MIRA" [size]="132" />
+      <h2>Todavía no tienes postulaciones</h2>
+      <p class="muted">
+        Agrega la primera, aunque recién la tengas en la mira. Después le vas cambiando la fase.
+      </p>
+      <button type="button" class="btn btn-primary" (click)="creating.set(true)">
+        Agregar postulación
+      </button>
+    </div>
+  }
+}
+
+@if (creating()) {
+  <bw-application-dialog (saved)="open($event.id)" (closed)="creating.set(false)" />
+}

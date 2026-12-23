@@ -1,0 +1,258 @@
+@import '@fontsource/lilita-one/latin-400.css';
+@import '@fontsource-variable/figtree/index.css';
+@import './stages.css';
+
+:root {
+  --paper: #ffffff;
+  --mist: #f6f8f7;
+  --line: #e2e9e5;
+  --ink: #14201a;
+  --ink-soft: #586860;
+
+  --doom: #1b7a3d;
+  --doom-deep: #0e4d27;
+  --doom-bright: #2fa75a;
+  --doom-wash: #e8f5ec;
+  --danger: #a92432;
+  --danger-wash: #fdeeee;
+
+  --shadow-1: 0 1px 2px rgb(20 32 26 / 0.06), 0 4px 14px rgb(20 32 26 / 0.07);
+  --shadow-2: 0 2px 4px rgb(20 32 26 / 0.06), 0 14px 34px rgb(20 32 26 / 0.13);
+
+  --display: 'Lilita One', 'Figtree Variable', sans-serif;
+  --body: 'Figtree Variable', system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  font-family: var(--display);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+a {
+  color: var(--doom);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--doom-bright);
+  outline-offset: 2px;
+}
+
+/* Piezas compartidas */
+
+.panel {
+  background: var(--paper);
+  border-radius: 20px;
+  box-shadow: var(--shadow-1);
+  padding: 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s,
+    transform 0.08s;
+}
+
+.btn:hover {
+  color: var(--doom);
+  box-shadow: inset 0 0 0 1.5px var(--doom);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--doom);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--doom-deep);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #166834;
+  color: #fff;
+  box-shadow: 0 4px 0 var(--doom-deep);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--doom-deep);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+  box-shadow: 0 4px 0 #6b1420;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #8f1c29;
+  color: #fff;
+  box-shadow: 0 4px 0 #6b1420;
+}
+
+.link-btn {
+  min-height: 32px;
+  padding: 0.15rem 0.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--doom);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.field .hint {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.field .problem {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-weight: 400;
+  font-size: 1rem;
+  transition: border-color 0.15s;
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+.input:hover {
+  border-color: #b9c9c0;
+}
+
+.input:focus {
+  border-color: var(--doom);
+  outline: 3px solid var(--doom-wash);
+  outline-offset: 0;
+}
+
+.input::placeholder {
+  color: #7c8b83;
+}
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--danger-wash);
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+dialog {
+  width: min(560px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.75rem;
+  border: 0;
+  border-radius: 22px;
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgb(20 32 26 / 0.3);
+}
+
+dialog::backdrop {
+  background: rgb(14 40 24 / 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
